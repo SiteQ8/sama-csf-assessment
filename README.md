@@ -53,7 +53,7 @@ A domain is the average of its answers, and the overall figure is the average of
 
 Every question carries the number of its subdomain in the framework, and points to references in one named edition of each standard: all 58 to ISO/IEC 27001:2022, 54 to NIST CSF 2.0, 32 to the CIS Controls v8.1, 2 to PCI DSS v4.0.1, and one each to SWIFT CSCF v2026 and to ECC-2:2024, the Essential Cybersecurity Controls of the Saudi National Cybersecurity Authority. The matches are the author's own reading, for guidance.
 
-The framework has 32 subdomains and the questions touch 17 of them. There are none on project management, cyber security reviews and audits, human resources, physical security, architecture, application security, cryptography, bring your own device, secure disposal, payment systems, electronic banking, threat management, vulnerability management and outsourcing.
+The framework has 32 subdomains and the questions touch 17 of them. There are none on project management, cybersecurity reviews and audits, human resources, physical security, architecture, application security, cryptography, bring your own device, secure disposal, payment systems, electronic banking, threat management, vulnerability management and outsourcing.
 
 ## Limits
 
@@ -116,6 +116,6 @@ The [About page](https://siteq8.github.io/sama-csf-assessment/about/en/) shows w
 </div>
 <!-- /about -->
 
-## License
+## Licence
 
 MIT. See [LICENSE](LICENSE).

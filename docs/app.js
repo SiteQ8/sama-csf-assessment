@@ -80,7 +80,7 @@
   $('domains').innerHTML = D.domains.map(function (d) {
     var qs = questionsOf(d.id), names = [];
     qs.forEach(function (q) { if (names.indexOf(q.topic) < 0) names.push(q.topic); });
-    return '<li><h3>' + two(d.name) + '</h3><p>' + two(d.says) + '</p><p class="topics">' + two([names.map(function (x) { return x[0]; }).join('، '), names.map(function (x) { return x[1]; }).join(', ')]) + '</p><i>' + two(howMany(qs.length)) + '</i></li>';
+    return '<li><h3>' + two(d.name) + '</h3><p>' + two(d.says) + '</p><p class="topics">' + two([names.map(function (x) { return x[0]; }).join('، '), names.map(function (x, i) { return i ? x[1].charAt(0).toLowerCase() + x[1].slice(1) : x[1]; }).join(', ')]) + '</p><i>' + two(howMany(qs.length)) + '</i></li>';
   }).join('');
 
   /* ---------- one question ---------- */
@@ -157,9 +157,9 @@
       }).join('') + '</div></section>' +
       '<section class="part"><h2>' + two(['ما يقل عن الحد الأدنى', 'What falls below the minimum']) + '</h2>' + (gaps.length ? '<ol class="gaps">' + gaps.map(function (q) {
         var a = state.answers[q.id];
-        return '<li><b class="l' + a.level + '">' + a.level + '</b><div><p>' + two(q.text) + '</p><p class="soft">' + two([DOMAIN[q.domain].name[0] + '، والأولوية ' + RANK[a.level][0], DOMAIN[q.domain].name[1] + ', ' + RANK[a.level][1].toLowerCase() + ' priority']) + '</p>' + (a.note ? '<p class="soft note" dir="auto">' + safe(a.note) + '</p>' : '') + '<p class="soft refs" dir="ltr">' + q.refs.map(safe).join(', ') + '</p></div></li>';
+        return '<li><b class="l' + a.level + '">' + a.level + '</b><div><p>' + two(q.text) + '</p><p class="soft">' + two([DOMAIN[q.domain].name[0] + '، والأولوية ' + RANK[a.level][0], DOMAIN[q.domain].name[1] + ', ' + RANK[a.level][1].toLowerCase() + ' priority']) + '</p>' + (a.note ? '<p class="soft note" dir="auto">' + safe(a.note) + '</p>' : '') + '<p class="soft refs" dir="ltr">' + q.refs.map(function (r) { return '<span>' + safe(r) + '</span>'; }).join('; ') + '</p></div></li>';
       }).join('') + '</ol>' : '<p class="soft">' + two(['كل ما أجبت عنه عند الحد الأدنى المطلوب أو فوقه.', 'Everything you answered is at the required minimum or above it.']) + '</p>') + '</section>' +
-      '<p class="go no-print"><button type="button" class="btn" id="print">' + two(['اطبع التقرير أو احفظه PDF', 'Print the report or save it as PDF']) + '</button><button type="button" class="text" data-go="start">' + two(['تقييم جديد', 'New assessment']) + '</button><button type="button" class="text" data-go="map">' + two(['المقابلة مع المعايير', 'Mapping to the standards']) + '</button></p>';
+      '<p class="go no-print"><button type="button" class="btn" id="print">' + two(['اطبع التقرير أو احفظه بصيغة PDF', 'Print the report or save it as PDF']) + '</button><button type="button" class="text" data-go="start">' + two(['تقييم جديد', 'New assessment']) + '</button><button type="button" class="text" data-go="map">' + two(['المقابلة مع المعايير', 'Mapping to the standards']) + '</button></p>';
     $('print').addEventListener('click', function () { window.print(); });
   }
   $('result').addEventListener('click', function (e) {

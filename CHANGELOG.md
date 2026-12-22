@@ -10,6 +10,7 @@
 - The last answer now counts. It used to be lost when the result opened.
 - A domain with all its answers at level 0 now counts in the overall figure. It used to be left out, which made the result look better than it was.
 - The report is printed by the browser, or saved as PDF from there. The old PDF file could not show Arabic.
+- The printed report ends with a line that says whose work it is and that it does not represent the bank.
 - Answers are kept in the browser, as the documentation already said they were.
 - The filter on the mapping works, and the number beside each standard is counted from the questions.
 - The figures of 29 controls and 114 sub-controls are gone from the page, because the tool holds 58 questions and not the controls.

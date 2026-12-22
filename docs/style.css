@@ -189,6 +189,7 @@ aside li { padding-block: 9px; border-top: 1px solid var(--line); color: var(--s
 .gaps .soft { font-size: .9375rem; }
 .gaps .refs { text-align: end; }
 [dir='ltr'] .gaps .refs { text-align: start; }
+.gaps .refs span { display: inline-block; }
 
 /* the mapping */
 .pick { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -256,7 +257,9 @@ td.refs bdi { display: block; width: fit-content; }
 @media print {
   @page { margin: 15mm; }
   :root, [data-theme='dark'] { --ground: #fff; --sheet: #fff; --ink: #17221b; --soft: #4c5a50; --line: #dbdfd2; --pale: #e4ece2; --fill: #14532d; }
-  .top, .foot, .skip, .no-print, #view-start, #view-ask, #view-map { display: none !important; }
+  .top, .foot p + p, .skip, .no-print, #view-start, #view-ask, #view-map { display: none !important; }
+  .foot { margin-top: 28px; }
+  .foot .wrap { padding-block: 10px 0; }
   #view-result { display: block !important; }
   body { font-size: 10.5pt; }
   .wrap { width: 100%; }
