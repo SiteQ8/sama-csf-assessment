@@ -1,442 +1,150 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SAMA CSF Assessment Tool v2.0 | أداة تقييم إطار SAMA</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAMA CSF Assessment: قياس النضج وفق إطار البنك المركزي السعودي</title>
+<meta name="description" content="58 سؤالا بالعربية والإنجليزية في المجالات الأربعة لإطار الأمن السيبراني الصادر عن البنك المركزي السعودي، ولكل إجابة مستوى من صفر إلى خمسة، ثم تظهر النتيجة وما يقل عن الحد الأدنى.">
+<meta name="author" content="علي العنزي">
+<link rel="canonical" href="https://siteq8.github.io/sama-csf-assessment/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SAMA CSF Assessment">
+<meta property="og:description" content="قس نضج الأمن السيبراني في مؤسستك وفق إطار البنك المركزي السعودي، بالعربية والإنجليزية.">
+<meta property="og:url" content="https://siteq8.github.io/sama-csf-assessment/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/svg+xml" href="about/mark.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="about/guide.css">
+<meta property="og:image" content="https://siteq8.github.io/sama-csf-assessment/about/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <div class="nav-brand">
-                <svg class="brand-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                    <path d="M9 12l2 2 4-4"></path>
-                </svg>
-                <span class="brand-text" data-en="SAMA CSF" data-ar="إطار عمل SAMA للأمن السيبراني">إطار عمل SAMA للأمن السيبراني</span>
-            </div>
-            <div class="nav-menu">
-                <a href="#" class="nav-link active" data-page="home" data-en="Home" data-ar="الرئيسية">الرئيسية</a>
-                <a href="#" class="nav-link" data-page="overview" data-en="Framework" data-ar="الإطار">الإطار</a>
-                <a href="#" class="nav-link" data-page="assessment" data-en="Assessment" data-ar="التقييم">التقييم</a>
-                <a href="#" class="nav-link" data-page="mappings" data-en="Mappings" data-ar="التوافق">التوافق</a>
-                <a href="#" class="nav-link" data-page="resources" data-en="Resources" data-ar="المصادر">المصادر</a>
-                <a href="#" class="nav-link" data-page="reports" data-en="Reports" data-ar="التقارير">التقارير</a>
-            </div>
-            <div class="nav-actions">
-                <button class="btn-icon" id="langToggle" title="Toggle Language">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                    </svg>
-                </button>
-                <button class="btn-icon" id="themeToggle" title="Toggle Dark Mode">
-                    <svg class="theme-icon-light" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="5"></circle>
-                        <path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
-                    </svg>
-                    <svg class="theme-icon-dark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                    </svg>
-                </button>
-            </div>
-        </div>
+<a class="skip" href="#main"><span data-l="ar">انتقل إلى المحتوى</span><span data-l="en">Skip to the content</span></a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="about/mark.svg" width="40" height="40" alt="">SAMA CSF Assessment</a>
+    <nav class="views" id="views" aria-label="الأقسام | Sections">
+      <button type="button" data-view="start" aria-current="page"><span data-l="ar">التقييم</span><span data-l="en">Assessment</span></button>
+      <button type="button" data-view="result"><span data-l="ar">النتيجة</span><span data-l="en">Result</span></button>
+      <button type="button" data-view="map"><span data-l="ar">المقابلة</span><span data-l="en">Mapping</span></button>
     </nav>
+    <div class="links">
+      <a class="sq-l" href="about/"><span data-l="ar" lang="ar">عن الأداة</span><span data-l="en" lang="en">About</span></a>
+      <button type="button" class="sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
+      <a href="https://github.com/SiteQ8/sama-csf-assessment">GitHub</a>
+      <button type="button" id="lang"><span data-l="ar" lang="en">English</span><span data-l="en" lang="ar">العربية</span></button>
+      <button type="button" id="theme" class="theme" aria-label="المظهر الداكن | Dark theme" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.6A8.5 8.5 0 1 1 10.4 3.5a6.8 6.8 0 0 0 10.1 10.1Z"/></svg></button>
+    </div>
+  </div>
+</header>
 
-    <!-- Main Content -->
-    <main class="main-content">
-        <!-- Home Page -->
-        <div class="page active" id="homePage">
-            <!-- Educational Disclaimer Banner -->
-            <section class="section-disclaimer" style="background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(230, 129, 97, 0.1)); padding: var(--space-xl) 0; border-bottom: 2px solid rgba(212, 175, 55, 0.3);">
-                <div class="container">
-                    <div class="disclaimer-card" style="flex-direction: column; text-align: center;">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin: 0 auto var(--space-md);">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <line x1="12" y1="8" x2="12" y2="12"></line>
-                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                        </svg>
-                        <h3 data-en="Educational Purpose Notice" data-ar="للأغراض تعليمية فقط">للأغراض تعليمية فقط</h3>
-                        <p data-en="This tool is designed for personal development in cybersecurity and learning SAMA Cybersecurity Framework requirements. This is NOT an official assessment tool and should NOT replace professional compliance audits conducted by qualified experts." data-ar="تم تصميم هذه الأداة للتطوير الشخصي في الأمن السيبراني وتعلم متطلبات إطار عمل SAMA، هذه ليست أداة تقييم رسمية ولا ينبغي أن تحل محل عمليات التدقيق المهنية للامتثال.">تم تصميم هذه الأداة للتطوير الشخصي في الأمن السيبراني وتعلم متطلبات إطار عمل SAMA، هذه ليست أداة تقييم رسمية ولا ينبغي أن تحل محل عمليات التدقيق المهنية للامتثال.</p>
-                    </div>
-                </div>
-            </section>
+<main id="main">
+  <!-- the front of the tool: what it asks and where to begin -->
+  <section id="view-start">
+    <div class="wrap">
+      <div class="intro">
+        <h1><span data-l="ar">قس نضج الأمن السيبراني وفق إطار البنك المركزي السعودي</span><span data-l="en">Measure cybersecurity maturity against the Saudi Central Bank’s framework</span></h1>
+        <p class="lead"><span data-l="ar">58 سؤالا في مجالات الإطار الأربعة، تختار لكل منها مستوى من صفر إلى خمسة، ثم ترى أين تقل مؤسستك عن المستوى الثالث وهو الحد الأدنى المطلوب.</span><span data-l="en">58 questions in the framework’s four domains. You choose a level from 0 to 5 for each, then see where your organisation falls below level 3, the required minimum.</span></p>
+      </div>
 
-            <!-- Hero Section -->
-            <section class="hero">
-                <div class="container">
-                    <div class="hero-content">
-                        <div class="hero-badge" data-en="Educational Tool" data-ar="أداة تعليمية">أداة تعليمية</div>
-                        <h1 class="hero-title" data-en="SAMA Cybersecurity Framework Assessment" data-ar="أداة تقييم إطار عمل SAMA للأمن السيبراني">تقييم إطار عمل SAMA للأمن السيبراني</h1>
-                        <p class="hero-subtitle" data-en="Learn and assess organizational maturity against Saudi Central Bank cybersecurity requirements" data-ar="تعلم وقيّم نضج المؤسسة مقابل متطلبات البنك المركزي السعودي للأمن السيبراني">تعلم وقيّم نضج المؤسسة مقابل متطلبات البنك المركزي السعودي للأمن السيبراني</p>
-                        <div class="hero-actions">
-                            <button class="btn btn-primary btn-lg" id="startAssessmentBtn" data-en="Start Assessment" data-ar="ابدأ التقييم">ابدأ التقييم</button>
-                            <button class="btn btn-secondary btn-lg" id="learnMoreBtn" data-en="Learn Framework" data-ar="تعلم الإطار">تعلم الإطار</button>
-                        </div>
-                    </div>
-                    <div class="hero-stats">
-                        <div class="stat-card">
-                            <div class="stat-number">4</div>
-                            <div class="stat-label" data-en="Domains" data-ar="مجالات">مجالات</div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-number">29</div>
-                            <div class="stat-label" data-en="Controls" data-ar="ضوابط">ضوابط</div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-number">114</div>
-                            <div class="stat-label" data-en="Sub-controls" data-ar="ضوابط فرعية">ضوابط فرعية</div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-number">58</div>
-                            <div class="stat-label" data-en="Questions" data-ar="سؤال">سؤال</div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Framework Cards -->
-            <section class="section">
-                <div class="container">
-                    <h2 class="section-title" data-en="Related Frameworks" data-ar="الأطر ذات الصلة">الأطر ذات الصلة</h2>
-                    <div class="framework-grid" id="frameworkGrid"></div>
-                </div>
-            </section>
-
-            <!-- Assessment Modes -->
-            <section class="section">
-                <div class="container">
-                    <h2 class="section-title" data-en="Assessment Modes" data-ar="أنماط التقييم">أنماط التقييم</h2>
-                    <div class="framework-grid">
-                        <div class="framework-card">
-                            <h3 data-en="Full Assessment" data-ar="التقييم الكامل">التقييم الكامل</h3>
-                            <p data-en="Complete 58-question evaluation covering all domains (15-20 minutes)" data-ar="تقييم كامل من 58 سؤال يغطي جميع المجالات (15-20 دقيقة)">تقييم كامل من 58 سؤال يغطي جميع المجالات (15-20 دقيقة)</p>
-                        </div>
-                        <div class="framework-card">
-                            <h3 data-en="Domain-Specific" data-ar="خاص بمجال">خاص بمجال</h3>
-                            <p data-en="Assess one domain at a time for focused evaluation" data-ar="قيّم مجالاً واحداً في كل مرة للتقييم المركّز">قيّم مجالاً واحداً في كل مرة للتقييم المركّز</p>
-                        </div>
-                        <div class="framework-card">
-                            <h3 data-en="Quick Assessment" data-ar="التقييم السريع">التقييم السريع</h3>
-                            <p data-en="Key questions only for rapid maturity check (10 minutes)" data-ar="أسئلة رئيسية فقط لفحص سريع للنضج (10 دقائق)">أسئلة رئيسية فقط لفحص سريع للنضج (10 دقائق)</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
+      <section class="start" id="start" aria-labelledby="start-h">
+        <div class="resume" id="resume" hidden></div>
+        <div class="start-head">
+          <h2 id="start-h"><span data-l="ar">من أين تبدأ</span><span data-l="en">Where to begin</span></h2>
+          <label class="org"><span><span data-l="ar">اسم المؤسسة في التقرير، وهو اختياري</span><span data-l="en">Name of the organisation on the report, if you like</span></span><input type="text" id="org" autocomplete="off" maxlength="120"></label>
         </div>
+        <ul class="modes" id="modes"></ul>
+      </section>
 
-        <!-- Overview Page -->
-        <div class="page" id="overviewPage">
-            <section class="section">
-                <div class="container">
-                    <h1 class="page-title" data-en="Framework Overview" data-ar="نظرة عامة على الإطار">نظرة عامة على الإطار</h1>
-                    
-                    <!-- Maturity Pyramid -->
-                    <div class="maturity-pyramid" id="maturityPyramid"></div>
+      <section class="part" aria-labelledby="scale-h">
+        <h2 id="scale-h"><span data-l="ar">مقياس النضج</span><span data-l="en">The maturity scale</span></h2>
+        <ol class="stairs" id="stairs"></ol>
+      </section>
 
-                    <!-- Domains -->
-                    <h2 class="section-title" data-en="Four Core Domains" data-ar="المجالات الأربعة الأساسية">المجالات الأربعة الأساسية</h2>
-                    <div class="domains-grid" id="domainsGrid"></div>
-                </div>
-            </section>
-        </div>
+      <section class="part" aria-labelledby="domains-h">
+        <h2 id="domains-h"><span data-l="ar">المجالات الأربعة</span><span data-l="en">The four domains</span></h2>
+        <ul class="domains" id="domains"></ul>
+      </section>
 
-        <!-- Assessment Page -->
-        <div class="page" id="assessmentPage">
-            <section class="section">
-                <div class="container">
-                    <!-- Domain Selection -->
-                    <div id="domainSelection" class="domain-selection">
-                        <h1 class="page-title" data-en="Start Assessment" data-ar="ابدأ التقييم">ابدأ التقييم</h1>
-                        <p class="page-subtitle" data-en="Select a domain to assess or take the full assessment" data-ar="اختر مجالاً للتقييم أو قم بالتقييم الكامل">اختر مجالاً للتقييم أو قم بالتقييم الكامل</p>
-                        
-                        <div class="form-group">
-                            <label class="form-label" data-en="Organization Name (Optional)" data-ar="اسم المؤسسة (اختياري)">اسم المؤسسة (اختياري)</label>
-                            <input type="text" class="form-control" id="orgNameInput" placeholder="">
-                        </div>
+      <section class="part" aria-labelledby="sources-h">
+        <h2 id="sources-h"><span data-l="ar">المصادر</span><span data-l="en">Sources</span></h2>
+        <ul class="sources" id="sources">
+          <li><a href="https://rulebook.sama.gov.sa/en/entiresection/4498"><span data-l="ar">مجموعة قواعد البنك المركزي السعودي</span><span data-l="en">SAMA Rulebook</span></a><span><span data-l="ar">قواعد البنك المنشورة في المرونة السيبرانية، ونصها هو المرجع</span><span data-l="en">The bank’s published rules on cyber resilience, whose text is the reference</span></span></li>
+          <li><a href="https://www.sama.gov.sa"><span data-l="ar">البنك المركزي السعودي</span><span data-l="en">Saudi Central Bank</span></a><span><span data-l="ar">الجهة التي أصدرت الإطار</span><span data-l="en">The authority that issued the framework</span></span></li>
+          <li><a href="https://nca.gov.sa"><span data-l="ar">الهيئة الوطنية للأمن السيبراني</span><span data-l="en">National Cybersecurity Authority</span></a><span><span data-l="ar">الضوابط الأساسية للأمن السيبراني</span><span data-l="en">The Essential Cybersecurity Controls</span></span></li>
+          <li><a href="https://www.iso.org/standard/27001">ISO/IEC 27001</a><span><span data-l="ar">إدارة أمن المعلومات</span><span data-l="en">Information security management</span></span></li>
+          <li><a href="https://www.nist.gov/cyberframework">NIST Cybersecurity Framework</a><span><span data-l="ar">إدارة مخاطر الأمن السيبراني</span><span data-l="en">Managing cybersecurity risk</span></span></li>
+          <li><a href="https://www.cisecurity.org/controls">CIS Controls</a><span><span data-l="ar">ضوابط عملية مرتبة بحسب الأولوية</span><span data-l="en">Practical controls in order of priority</span></span></li>
+          <li><a href="https://www.pcisecuritystandards.org">PCI DSS</a><span><span data-l="ar">أمن بيانات بطاقات الدفع</span><span data-l="en">The security of payment card data</span></span></li>
+        </ul>
+      </section>
+    </div>
+  </section>
 
-                        <div class="assessment-options" id="assessmentOptions"></div>
-                    </div>
+  <section id="view-ask" hidden>
+    <div class="wrap ask">
+      <div class="ask-head">
+        <p id="where"></p>
+        <div class="track" aria-hidden="true"><i id="fill"></i></div>
+      </div>
+      <form class="question" id="question"></form>
+    </div>
+  </section>
 
-                    <!-- Question Interface -->
-                    <div id="questionInterface" class="question-interface" style="display: none;">
-                        <div class="question-header">
-                            <div class="progress-bar">
-                                <div class="progress-fill" id="progressFill"></div>
-                            </div>
-                            <div class="question-meta">
-                                <span id="questionNumber"></span>
-                                <span id="currentDomain"></span>
-                            </div>
-                        </div>
+  <section id="view-result" hidden><div class="wrap" id="result"></div></section>
 
-                        <div class="question-content">
-                            <div class="question-main">
-                                <h2 class="question-text" id="questionText"></h2>
-                                <p class="question-subdomain" id="questionSubdomain"></p>
-                                
-                                <div class="maturity-selector" id="maturitySelector"></div>
+  <section id="view-map" hidden>
+    <div class="wrap">
+      <div class="intro">
+        <h1><span data-l="ar">ما يقابل الأسئلة في المعايير الأخرى</span><span data-l="en">What the questions match in other standards</span></h1>
+        <p class="lead"><span data-l="ar">المراجع للاستئناس، وبعض أرقامها من إصدارات أقدم لمعيار ISO 27001 وإطار NIST CSF وضوابط CIS، فراجعها على النسخة التي تعمل بها.</span><span data-l="en">The references are a guide. Some of the numbers come from earlier editions of ISO 27001, NIST CSF and the CIS Controls, so check them against the edition you work with.</span></p>
+      </div>
+      <div class="pick" id="pick" role="group" aria-label="المعيار | Standard"></div>
+      <div id="table"></div>
+    </div>
+  </section>
+</main>
 
-                                <div class="form-group">
-                                    <label class="form-label" data-en="Notes (Optional)" data-ar="ملاحظات (اختياري)">ملاحظات (اختياري)</label>
-                                    <textarea class="form-control" id="questionNotes" rows="3"></textarea>
-                                </div>
-
-                                <div class="question-actions">
-                                    <button class="btn btn-secondary" id="prevBtn" data-en="Previous" data-ar="السابق">السابق</button>
-                                    <button class="btn btn-primary" id="nextBtn" data-en="Next" data-ar="التالي">التالي</button>
-                                </div>
-                            </div>
-
-                            <div class="question-sidebar">
-                                <div class="sidebar-card">
-                                    <h3 data-en="Related Frameworks" data-ar="الأطر ذات الصلة">الأطر ذات الصلة</h3>
-                                    <div id="relatedFrameworks"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </div>
-
-        <!-- Results Page -->
-        <div class="page" id="resultsPage">
-            <section class="section">
-                <div class="container">
-                    <div class="results-header">
-                        <h1 class="page-title" data-en="Assessment Results" data-ar="نتائج التقييم">نتائج التقييم</h1>
-                        <button class="btn btn-primary" id="exportPdfBtn" data-en="Export PDF" data-ar="تصدير PDF">تصدير PDF</button>
-                    </div>
-
-                    <div class="results-overview">
-                        <!-- Dashboard Stat Cards -->
-                        <div class="stats-row" id="statsRow">
-                            <div class="mini-stat-card">
-                                <div class="mini-stat-label" data-en="OVERALL MATURITY" data-ar="النضج العام">النضج العام</div>
-                                <div class="mini-stat-value" id="statOverallMaturity">—</div>
-                                <div class="mini-stat-sub">/ 5.0</div>
-                                <div class="mini-stat-bar"><div class="mini-stat-bar-fill" id="statMaturityBar" style="width:0%"></div></div>
-                            </div>
-                            <div class="mini-stat-card">
-                                <div class="mini-stat-label" data-en="CONTROLS ASSESSED" data-ar="الضوابط المُقيّمة">الضوابط المُقيّمة</div>
-                                <div class="mini-stat-value" id="statControlsAssessed">0</div>
-                                <div class="mini-stat-sub" id="statControlsTotal">/ 114</div>
-                                <div class="mini-stat-progress" id="statControlsPct">0% complete</div>
-                            </div>
-                            <div class="mini-stat-card">
-                                <div class="mini-stat-label" data-en="GAPS IDENTIFIED" data-ar="الفجوات المكتشفة">الفجوات المكتشفة</div>
-                                <div class="mini-stat-value mini-stat-danger" id="statGaps">0</div>
-                                <div class="mini-stat-sub" data-en="Below Level 3 minimum" data-ar="أقل من المستوى 3">أقل من المستوى 3</div>
-                            </div>
-                            <div class="mini-stat-card">
-                                <div class="mini-stat-label" data-en="FRAMEWORK MAPS" data-ar="توافق الأطر">توافق الأطر</div>
-                                <div class="mini-stat-value mini-stat-purple">5</div>
-                                <div class="mini-stat-sub">ISO · NIST · CIS · PCI · NCA</div>
-                            </div>
-                        </div>
-
-                        <div class="score-card overall-score" id="overallScore"></div>
-                        <div class="charts-row">
-                            <div class="chart-container" style="height: 400px;">
-                                <h3 class="chart-title" data-en="Domain Maturity Radar" data-ar="رادار نضج المجالات">رادار نضج المجالات</h3>
-                                <canvas id="radarChart"></canvas>
-                            </div>
-                            <div class="chart-container" style="height: 400px;">
-                                <h3 class="chart-title" data-en="Maturity by Domain" data-ar="النضج حسب المجال">النضج حسب المجال</h3>
-                                <canvas id="barChart"></canvas>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="domain-scores" id="domainScores"></div>
-
-                    <div class="gap-analysis" id="gapAnalysis">
-                        <h2 class="section-title" data-en="Gap Analysis" data-ar="تحليل الفجوات">تحليل الفجوات</h2>
-                        <div id="gapList"></div>
-                    </div>
-
-                    <div class="results-actions">
-                        <button class="btn btn-secondary" id="newAssessmentBtn" data-en="New Assessment" data-ar="تقييم جديد">تقييم جديد</button>
-                        <button class="btn btn-outline" id="viewMappingsBtn" data-en="View Mappings" data-ar="عرض التوافق">عرض التوافق</button>
-                    </div>
-                </div>
-            </section>
-        </div>
-
-        <!-- Mappings Page -->
-        <div class="page" id="mappingsPage">
-            <section class="section">
-                <div class="container">
-                    <h1 class="page-title" data-en="Framework Mappings" data-ar="توافق الأطر">توافق الأطر</h1>
-                    <p class="page-subtitle" data-en="See how SAMA CSF aligns with international cybersecurity frameworks" data-ar="اطلع على توافق إطار SAMA مع الأطر الدولية للأمن السيبراني">اطلع على توافق إطار SAMA مع الأطر الدولية للأمن السيبراني</p>
-                    
-                    <!-- Framework Summary Cards -->
-                    <div class="mapping-cards-row" id="mappingCardsRow">
-                        <div class="mapping-summary-card" data-accent="#3b82f6">
-                            <div class="mapping-card-accent" style="background:#3b82f6"></div>
-                            <div class="mapping-card-icon" style="color:#3b82f6">ISO</div>
-                            <div class="mapping-card-name">ISO 27001:2022</div>
-                            <div class="mapping-card-desc" data-en="Information Security Management" data-ar="إدارة أمن المعلومات">إدارة أمن المعلومات</div>
-                            <div class="mapping-card-count" style="background:#3b82f610;color:#3b82f6" data-en="~93 mappings" data-ar="~93 توافق">~93 توافق</div>
-                        </div>
-                        <div class="mapping-summary-card" data-accent="#059669">
-                            <div class="mapping-card-accent" style="background:#059669"></div>
-                            <div class="mapping-card-icon" style="color:#059669">NIST</div>
-                            <div class="mapping-card-name">NIST CSF 2.0</div>
-                            <div class="mapping-card-desc" data-en="Cybersecurity Risk Management" data-ar="إدارة مخاطر الأمن السيبراني">إدارة مخاطر الأمن السيبراني</div>
-                            <div class="mapping-card-count" style="background:#05966910;color:#059669" data-en="~87 mappings" data-ar="~87 توافق">~87 توافق</div>
-                        </div>
-                        <div class="mapping-summary-card" data-accent="#7c3aed">
-                            <div class="mapping-card-accent" style="background:#7c3aed"></div>
-                            <div class="mapping-card-icon" style="color:#7c3aed">CIS</div>
-                            <div class="mapping-card-name">CIS Controls v8.1</div>
-                            <div class="mapping-card-desc" data-en="Practical Security Safeguards" data-ar="ضمانات أمنية عملية">ضمانات أمنية عملية</div>
-                            <div class="mapping-card-count" style="background:#7c3aed10;color:#7c3aed" data-en="~76 mappings" data-ar="~76 توافق">~76 توافق</div>
-                        </div>
-                        <div class="mapping-summary-card" data-accent="#dc2626">
-                            <div class="mapping-card-accent" style="background:#dc2626"></div>
-                            <div class="mapping-card-icon" style="color:#dc2626">PCI</div>
-                            <div class="mapping-card-name">PCI-DSS v4.0.1</div>
-                            <div class="mapping-card-desc" data-en="Payment Card Security" data-ar="أمن بطاقات الدفع">أمن بطاقات الدفع</div>
-                            <div class="mapping-card-count" style="background:#dc262610;color:#dc2626" data-en="~64 mappings" data-ar="~64 توافق">~64 توافق</div>
-                        </div>
-                        <div class="mapping-summary-card" data-accent="#d97706">
-                            <div class="mapping-card-accent" style="background:#d97706"></div>
-                            <div class="mapping-card-icon" style="color:#d97706">NCA</div>
-                            <div class="mapping-card-name">NCA ECC</div>
-                            <div class="mapping-card-desc" data-en="Saudi Critical Infrastructure" data-ar="البنية التحتية الحرجة السعودية">البنية التحتية الحرجة السعودية</div>
-                            <div class="mapping-card-count" style="background:#d9770610;color:#d97706" data-en="~58 mappings" data-ar="~58 توافق">~58 توافق</div>
-                        </div>
-                    </div>
-                    
-                    <div class="mapping-filters">
-                        <div class="form-group">
-                            <label class="form-label" data-en="Filter by Framework" data-ar="تصفية حسب الإطار">تصفية حسب الإطار</label>
-                            <select class="form-control" id="frameworkFilter">
-                                <option value="all" data-en="All Frameworks" data-ar="جميع الأطر">جميع الأطر</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="mapping-table" id="mappingTable"></div>
-                </div>
-            </section>
-        </div>
-
-        <!-- Resources Page -->
-        <div class="page" id="resourcesPage">
-            <section class="section">
-                <div class="container">
-                    <h1 class="page-title" data-en="Learning Resources" data-ar="مصادر التعلم">مصادر التعلم</h1>
-                    
-                    <div class="resources-grid">
-                        <div class="resource-card">
-                            <h3 data-en="Official Documentation" data-ar="الوثائق الرسمية">الوثائق الرسمية</h3>
-                            <ul>
-                                <li><a href="https://www.sama.gov.sa" target="_blank" data-en="SAMA Official Website" data-ar="الموقع الرسمي لساما">الموقع الرسمي لساما</a></li>
-                                <li><a href="https://www.nca.gov.sa" target="_blank" data-en="National Cybersecurity Authority" data-ar="الهيئة الوطنية للأمن السيبراني">الهيئة الوطنية للأمن السيبراني</a></li>
-                            </ul>
-                        </div>
-
-                        <div class="resource-card">
-                            <h3 data-en="International Standards" data-ar="المعايير الدولية">المعايير الدولية</h3>
-                            <ul>
-                                <li><a href="https://www.iso.org/isoiec-27001-information-security.html" target="_blank">ISO/IEC 27001:2022</a></li>
-                                <li><a href="https://www.nist.gov/cyberframework" target="_blank">NIST Cybersecurity Framework 2.0</a></li>
-                                <li><a href="https://www.cisecurity.org/controls" target="_blank">CIS Controls v8.1</a></li>
-                                <li><a href="https://www.pcisecuritystandards.org" target="_blank">PCI-DSS v4.0.1</a></li>
-                            </ul>
-                        </div>
-
-                        <div class="resource-card">
-                            <h3 data-en="Implementation Guides" data-ar="أدلة التطبيق">أدلة التطبيق</h3>
-                            <ul>
-                                <li data-en="How to achieve Level 3 maturity" data-ar="كيفية تحقيق مستوى النضج 3">كيفية تحقيق مستوى النضج 3</li>
-                                <li data-en="Risk assessment best practices" data-ar="أفضل ممارسات تقييم المخاطر">أفضل ممارسات تقييم المخاطر</li>
-                                <li data-en="Third-party security management" data-ar="إدارة أمن الأطراف الخارجية">إدارة أمن الأطراف الخارجية</li>
-                                <li data-en="Incident response planning" data-ar="تخطيط الاستجابة للحوادث">تخطيط الاستجابة للحوادث</li>
-                            </ul>
-                        </div>
-
-                        <div class="resource-card">
-                            <h3 data-en="Glossary" data-ar="المصطلحات">المصطلحات</h3>
-                            <div class="glossary-item">
-                                <strong data-en="Maturity Level" data-ar="مستوى النضج">مستوى النضج</strong>
-                                <p data-en="Degree of formality and optimization of processes" data-ar="درجة الرسمية والتحسين للعمليات">درجة الرسمية والتحسين للعمليات</p>
-                            </div>
-                            <div class="glossary-item">
-                                <strong>SIEM</strong>
-                                <p data-en="Security Information and Event Management" data-ar="إدارة معلومات وأحداث الأمان">إدارة معلومات وأحداث الأمان</p>
-                            </div>
-                            <div class="glossary-item">
-                                <strong data-en="Risk Treatment" data-ar="معالجة المخاطر">معالجة المخاطر</strong>
-                                <p data-en="Process of selecting and implementing measures to modify risk" data-ar="عملية اختيار وتنفيذ التدابير لتعديل المخاطر">عملية اختيار وتنفيذ التدابير لتعديل المخاطر</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </div>
-
-        <!-- Reports Page -->
-        <div class="page" id="reportsPage">
-            <section class="section">
-                <div class="container">
-                    <h1 class="page-title" data-en="Comprehensive Reports" data-ar="تقارير شاملة">تقارير شاملة</h1>
-                    <div class="report-summary">
-                        <h2 class="section-title" data-en="Executive Summary" data-ar="الملخص التنفيذي">الملخص التنفيذي</h2>
-                        <div id="execSummary"></div>
-                    </div>
-                    <div class="report-details">
-                        <h2 class="section-title" data-en="Assessment by Domain" data-ar="التقييم حسب المجال">التقييم حسب المجال</h2>
-                        <div id="reportDomainDetails"></div>
-                        <h2 class="section-title" data-en="Gap Analysis & Recommendations" data-ar="تحليل الفجوات والتوصيات">تحليل الفجوات والتوصيات</h2>
-                        <div id="reportGapAnalysis"></div>
-                    </div>
-                    <div class="report-mappings">
-                        <h2 class="section-title" data-en="Framework Mappings" data-ar="توافق الأطر">توافق الأطر</h2>
-                        <div id="reportMappings"></div>
-                    </div>
-                    <div class="report-actions">
-                        <button class="btn btn-primary" id="exportReportPdfBtn" data-en="Export PDF Report" data-ar="تصدير التقرير PDF">تصدير التقرير PDF</button>
-                    </div>
-                </div>
-            </section>
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3 data-en="About This Tool" data-ar="عن هذه الأداة">عن هذه الأداة</h3>
-                    <p data-en="An educational tool for learning SAMA Cybersecurity Framework requirements and personal development in cybersecurity." data-ar="أداة تعليمية لتعلم متطلبات إطار عمل SAMA للأمن السيبراني والتطوير الشخصي في الأمن السيبراني.">أداة تعليمية لتعلم متطلبات إطار عمل SAMA للأمن السيبراني والتطوير الشخصي في الأمن السيبراني.</p>
-                </div>
-                <div class="footer-section">
-                    <h3 data-en="Version" data-ar="الإصدار">الإصدار</h3>
-                    <p>v2.0.0</p>
-                    <p><a href="https://github.com/SiteQ8/sama-csf-assessment" target="_blank" style="color: inherit; text-decoration: underline;" data-en="Open Source on GitHub" data-ar="مفتوح المصدر على GitHub">مفتوح المصدر على GitHub</a></p>
-                </div>
-                <div class="footer-section">
-                    <h3 data-en="Educational Disclaimer" data-ar="إخلاء مسؤولية تعليمية">إخلاء مسؤولية تعليمية</h3>
-                    <p data-en="This tool is designed for personal development in cybersecurity and learning SAMA Cybersecurity Framework requirements. This is NOT an official assessment tool and should NOT replace professional compliance audits conducted by qualified experts." data-ar="تم تصميم هذه الأداة للتطوير الشخصي في الأمن السيبراني وتعلم متطلبات إطار عمل SAMA، هذه ليست أداة تقييم رسمية ولا ينبغي أن تحل محل عمليات التدقيق المهنية للامتثال.">تم تصميم هذه الأداة للتطوير الشخصي في الأمن السيبراني وتعلم متطلبات إطار عمل SAMA، هذه ليست أداة تقييم رسمية ولا ينبغي أن تحل محل عمليات التدقيق المهنية للامتثال.</p>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 SAMA CSF Assessment Tool by <a href="https://github.com/SiteQ8" target="_blank" style="color:inherit;text-decoration:underline;">@SiteQ8</a>. <span data-en="Made for the Saudi & GCC Cybersecurity Community" data-ar="صنع للمجتمع السيبراني في السعودية والخليج">صنع للمجتمع السيبراني في السعودية والخليج</span></p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js" integrity="sha384-Emf5ZVIUiarAdhkgtqK+5/Z5qIvM6QoVrS+qAVtfyZVuD5lIHrac0me485+Antp0" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js" integrity="sha384-qovJwSBbRDPP5cEjCp8S0UP66wrvnjaa60XMOGzTNanrThcrGfXfnZkvgY8N1KT3" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="app.js"></script>
+<footer class="foot">
+  <div class="wrap">
+    <p><span data-l="ar">عمل مستقل <a href="https://3li.info">لعلي العنزي</a> لغرض التعلم، ولا يمثل البنك المركزي السعودي، ولا يغني عن التدقيق المهني.</span><span data-l="en">Independent work by <a href="https://3li.info">Ali AlEnezi</a>, for learning. It does not represent the Saudi Central Bank and does not replace a professional audit.</span></p>
+    <p><span data-l="ar">إجاباتك محفوظة في هذا المتصفح وحده، ولا ترسل إلى أي خادم.</span><span data-l="en">Your answers are kept in this browser only and are not sent to any server.</span></p>
+  </div>
+</footer>
+<script src="questions.js"></script>
+<script src="app.js"></script>
+<!-- guide -->
+<dialog class="sq sq-notice" id="sq-notice" aria-labelledby="sq-nh" aria-describedby="sq-np">
+  <div class="sq-in">
+    <img src="about/mark.svg" width="52" height="52" alt="">
+    <h2 id="sq-nh"><span data-l="ar" lang="ar" dir="rtl">تنويه</span><span data-l="en" lang="en" dir="ltr">Disclaimer</span></h2>
+    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">هذه الأداة عمل مستقل لعلي العنزي لغرض التعلم، ولا تمثل البنك المركزي السعودي ولم يعتمدها البنك، ونتيجتها تقييم ذاتي للاسترشاد لا يثبت الالتزام ولا يغني عن التدقيق المهني، وإجاباتك تبقى في متصفحك.</span><span data-l="en" lang="en" dir="ltr">This tool is independent work by Ali AlEnezi, made for learning. It does not represent the Saudi Central Bank, and the bank has not endorsed it. The result is a self assessment for guidance: it does not prove compliance or replace a professional audit. Your answers stay in your browser.</span></p>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-enter autofocus><span data-l="ar" lang="ar" dir="rtl">ابدأ الاستخدام</span><span data-l="en" lang="en" dir="ltr">Continue</span></button>
+      <button type="button" class="sq-text" data-tour><span data-l="ar" lang="ar" dir="rtl">جولة في الأداة</span><span data-l="en" lang="en" dir="ltr">Take the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<dialog class="sq sq-tour" id="sq-tour" aria-label="جولة في الأداة | A tour of the tool">
+  <div class="sq-ring" aria-hidden="true"></div>
+  <div class="sq-card">
+    <p class="sq-n"></p>
+    <div aria-live="polite">
+      <div class="sq-step" data-at="#start" hidden><h2><span data-l="ar" lang="ar" dir="rtl">من أين تبدأ</span><span data-l="en" lang="en" dir="ltr">Where to begin</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اختر التقييم الكامل أو السريع أو مجالا واحدا، فيظهر السؤال الأول.</span><span data-l="en" lang="en" dir="ltr">Choose the full assessment, the quick one or a single domain, and the first question opens.</span></p></div>
+      <div class="sq-step" data-at="#stairs" hidden><h2><span data-l="ar" lang="ar" dir="rtl">المقياس</span><span data-l="en" lang="en" dir="ltr">The scale</span></h2><p><span data-l="ar" lang="ar" dir="rtl">كل إجابة درجة من هذا السلم، والدرجة الثالثة هي الحد الأدنى المطلوب.</span><span data-l="en" lang="en" dir="ltr">Each answer is a step on this scale, and step 3 is the required minimum.</span></p></div>
+      <div class="sq-step" data-at="#domains" hidden><h2><span data-l="ar" lang="ar" dir="rtl">المجالات</span><span data-l="en" lang="en" dir="ltr">The domains</span></h2><p><span data-l="ar" lang="ar" dir="rtl">ما يسأل عنه كل مجال وعدد أسئلته.</span><span data-l="en" lang="en" dir="ltr">What each domain asks about, and how many questions it has.</span></p></div>
+      <div class="sq-step" data-at="[data-view=result]" hidden><h2><span data-l="ar" lang="ar" dir="rtl">النتيجة</span><span data-l="en" lang="en" dir="ltr">The result</span></h2><p><span data-l="ar" lang="ar" dir="rtl">متوسط كل مجال، ثم ما يقل عن الحد الأدنى مرتبا بحسب أولويته، ومنها تطبع التقرير.</span><span data-l="en" lang="en" dir="ltr">The average of each domain, then what falls below the minimum in order of priority. The report is printed from there.</span></p></div>
+      <div class="sq-step" data-at="[data-view=map]" hidden><h2><span data-l="ar" lang="ar" dir="rtl">المقابلة</span><span data-l="en" lang="en" dir="ltr">The mapping</span></h2><p><span data-l="ar" lang="ar" dir="rtl">مراجع كل سؤال في ISO 27001 وNIST CSF وغيرهما.</span><span data-l="en" lang="en" dir="ltr">The references of each question in ISO 27001, NIST CSF and others.</span></p></div>
+      <div class="sq-step" data-at="#sources" hidden><h2><span data-l="ar" lang="ar" dir="rtl">المصادر</span><span data-l="en" lang="en" dir="ltr">The sources</span></h2><p><span data-l="ar" lang="ar" dir="rtl">مواقع الجهات التي أصدرت الإطار والمعايير.</span><span data-l="en" lang="en" dir="ltr">The sites of those who issued the framework and the standards.</span></p></div>
+    </div>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-next><span class="more"><span data-l="ar" lang="ar" dir="rtl">التالي</span><span data-l="en" lang="en" dir="ltr">Next</span></span><span class="last"><span data-l="ar" lang="ar" dir="rtl">إنهاء</span><span data-l="en" lang="en" dir="ltr">Done</span></span></button>
+      <button type="button" class="sq-text" data-back><span data-l="ar" lang="ar" dir="rtl">السابق</span><span data-l="en" lang="en" dir="ltr">Back</span></button>
+      <button type="button" class="sq-text" data-end><span data-l="ar" lang="ar" dir="rtl">إنهاء الجولة</span><span data-l="en" lang="en" dir="ltr">End the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<script src="about/guide.js" data-key="sama-csf-assessment-notice" defer></script>
+<!-- /guide -->
 </body>
 </html>

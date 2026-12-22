@@ -1,25 +1,17 @@
 ---
-name: 🐛 Bug Report
-about: Report a bug or unexpected behavior
-title: '[BUG] '
+name: Something does not work
+about: A fault in the page, the scores or the printed report
+title: ''
 labels: bug
 assignees: SiteQ8
 ---
 
-## Description
-A clear description of the bug.
+**What happened, and what you expected**
 
-## Steps to Reproduce
-1. Open the tool...
-2. Navigate to...
-3. See error
+**Steps to see it**
 
-## Expected vs Actual Behavior
+1.
 
-## Environment
-- **Browser**: (e.g., Chrome 120)
-- **OS**: (e.g., macOS 14)
-- **Language**: Arabic / English
-- **Theme**: Light / Dark
+**Where**
 
-## Screenshots
+Browser and system, language (Arabic or English), theme (light or dark):

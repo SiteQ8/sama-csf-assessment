@@ -1,21 +1,9 @@
-# Contributor Covenant Code of Conduct
+# Code of Conduct
 
-## Our Pledge
+Be polite, accept correction, and keep the discussion about the work. Harassment, insults and publishing private information are not accepted here.
 
-We pledge to make participation in our community a harassment-free experience for everyone.
+Because this is a teaching tool, please also represent the framework as the Saudi Central Bank wrote it, and never use the tool to make a compliance claim that has not been checked.
 
-## Our Standards
+Report a problem to **Site@hotmail.com**.
 
-Positive behavior includes welcoming language, respectful viewpoints, accepting criticism, and showing empathy. Unacceptable behavior includes harassment, trolling, and publishing private information.
-
-## GCC Community Standards
-
-As a cybersecurity education tool for the GCC region, we additionally commit to accurately representing SAMA CSF requirements, sharing knowledge to improve regional cybersecurity posture, and respecting the educational intent of this project.
-
-## Enforcement
-
-Report issues to **Site@hotmail.com**.
-
-## Attribution
-
-Adapted from [Contributor Covenant](https://www.contributor-covenant.org/) v2.1.
+Adapted from the [Contributor Covenant](https://www.contributor-covenant.org/), version 2.1.

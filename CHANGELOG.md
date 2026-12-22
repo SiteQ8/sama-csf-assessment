@@ -1,30 +1,21 @@
 # Changelog
 
-## [2.0.0] - 2026-03-09
+## December 2026
 
-### Added
-- Complete repo overhaul with SVG banner and screenshots
-- Enhanced README with bilingual tables and framework mapping details
-- LICENSE (MIT)
-- SECURITY.md with responsible disclosure policy
-- CONTRIBUTING.md with coding standards
-- CODE_OF_CONDUCT.md
-- CHANGELOG.md
-- GitHub Actions CI
-- Issue and PR templates
-- 20 GitHub topics for discoverability
+- New design, from right to left in Arabic, with the maturity scale drawn as steps. A notice on the first visit, a tour and an About page.
+- The 58 questions were written again in both languages. Their numbers and references did not change.
+- The last answer now counts. It used to be lost when the result opened.
+- A domain with all its answers at level 0 now counts in the overall figure. It used to be left out, which made the result look better than it was.
+- The report is printed by the browser, or saved as PDF from there. The old PDF file could not show Arabic.
+- Answers are kept in the browser, as the documentation already said they were.
+- The filter on the mapping works, and the number beside each standard is counted from the questions.
+- The figures of 29 controls and 114 sub-controls are gone from the page, because the tool holds 58 questions and not the controls.
+- No outside scripts or fonts, so the page works without a connection once it is loaded.
 
-## [1.0.0] - 2025-11
+## 2.0.0, 9 March 2026
 
-### Added
-- Initial release
-- Bilingual (AR/EN) assessment interface with RTL support
-- 4 SAMA CSF domains, 29 objectives, 114 sub-controls
-- 6-level maturity scoring (0-5)
-- Interactive dashboard with Chart.js radar and bar charts
-- Framework mappings (ISO 27001, NIST CSF 2.0, CIS v8.1, PCI-DSS, NCA)
-- Gap analysis with recommendations for below-Level-3 controls
-- PDF report generation with jsPDF
-- localStorage persistence (offline-first)
-- Responsive design for desktop/tablet/mobile
-- Light/dark theme toggle
+- Licence, security policy, contribution guide and checks on each push.
+
+## 1.0.0, November 2025
+
+- First release: the assessment in Arabic and English, six levels of maturity, a result with charts and gaps, references to other standards, and a light and a dark theme.

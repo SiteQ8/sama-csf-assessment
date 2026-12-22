@@ -1,267 +1,119 @@
+<!-- logo -->
 <p align="center">
-  <img src="docs/screenshots/banner.svg" alt="SAMA CSF Assessment Tool" width="800"/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
+    <img src="docs/about/logo.svg" height="84" alt="SAMA CSF Assessment">
+  </picture>
 </p>
+<!-- /logo -->
 
-<p align="center">
-  <a href="#-getting-started"><img src="https://img.shields.io/badge/version-2.0.0-00a651?style=flat-square" alt="Version"/></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-gold?style=flat-square" alt="License"/></a>
-  <a href="#"><img src="https://img.shields.io/badge/SAMA_CSF-v1.0-006c35?style=flat-square" alt="Framework"/></a>
-  <a href="#"><img src="https://img.shields.io/badge/lang-AR%20%7C%20EN-3b82f6?style=flat-square" alt="Bilingual"/></a>
-  <a href="https://github.com/SiteQ8/sama-csf-assessment/stargazers"><img src="https://img.shields.io/github/stars/SiteQ8/sama-csf-assessment?style=flat-square&color=gold" alt="Stars"/></a>
-  <a href="https://github.com/SiteQ8/sama-csf-assessment/issues"><img src="https://img.shields.io/github/issues/SiteQ8/sama-csf-assessment?style=flat-square" alt="Issues"/></a>
-  <a href="#"><img src="https://img.shields.io/badge/offline-first-06b6d4?style=flat-square" alt="Offline"/></a>
-  <a href="#"><img src="https://img.shields.io/badge/GCC%20🇸🇦-Community-006c35?style=flat-square" alt="GCC"/></a>
-</p>
+# SAMA CSF Assessment
 
-<p align="center">
-  <a href="#-features--المميزات">Features</a> •
-  <a href="#-screenshots">Screenshots</a> •
-  <a href="#-getting-started--البدء">Quick Start</a> •
-  <a href="#-framework-mappings">Mappings</a> •
-  <a href="#-contributing">Contributing</a>
-</p>
+58 questions, in Arabic and English, for measuring the cybersecurity maturity of a financial institution against the Cyber Security Framework of the Saudi Central Bank (SAMA). Each answer is a level from 0 to 5. The result shows the average of each domain, every answer at a glance, and what falls below level 3, the minimum the framework requires.
 
----
+أداة بالعربية والإنجليزية فيها 58 سؤالا عن إطار الأمن السيبراني الصادر عن البنك المركزي السعودي، ولكل إجابة مستوى من صفر إلى خمسة، ثم تبين النتيجة متوسط كل مجال وما يقل عن المستوى الثالث وهو الحد الأدنى المطلوب.
+
+Open it at **https://siteq8.github.io/sama-csf-assessment/**
+
+![The result of a sample assessment in Arabic](docs/about/shot-ar.webp)
+
+## Use it
+
+Visit the site, or clone the repository and open `docs/index.html`. There is nothing to install.
+
+1. Choose the full assessment, the quick one, or a single domain.
+2. Give each question a level, with a note or the evidence if you like.
+3. Read the result, press any square to go back to its question, and print the report or save it as PDF.
+
+Answers are kept in the browser's own storage, so you can close the page and go on later. Nothing is sent to a server.
+
+## What it asks
+
+| Domain | Questions | Topics |
+| --- | --- | --- |
+| Cybersecurity leadership and governance | 15 | Strategy, policy, governance structure, awareness |
+| Cybersecurity risk management and compliance | 15 | Risk assessment and treatment, compliance with standards, metrics and reporting |
+| Cybersecurity operations and technology | 20 | Access, assets, change, infrastructure, event and incident management |
+| Third party cybersecurity | 8 | Supplier assessment, contracts, monitoring, cloud |
+
+The quick assessment takes the first four questions of each domain, 16 in all.
+
+| Level | Name | الاسم |
+| --- | --- | --- |
+| 0 | Non-existent | غير موجود |
+| 1 | Ad hoc | غير منتظم |
+| 2 | Repeatable but informal | متكرر وغير رسمي |
+| **3** | **Structured and formalized, the required minimum** | **منظم ورسمي، وهو الحد الأدنى المطلوب** |
+| 4 | Managed and measurable | مدار وقابل للقياس |
+| 5 | Adaptive | متكيف |
+
+A domain is the average of its answers, and the overall figure is the average of the domains that have any.
+
+## The mapping
+
+Every question points to references in other standards: 49 of them to ISO/IEC 27001, 30 to NIST CSF, 23 to the CIS Controls, and one each to PCI DSS, SWIFT CSP and the Essential Cybersecurity Controls of the Saudi National Cybersecurity Authority. They are a guide. Some of the numbers come from earlier editions of these standards, so check them against the edition you work with.
+
+## Limits
+
+- It is for learning. It is not affiliated with or endorsed by the Saudi Central Bank, its result does not prove compliance, and it does not replace a professional audit.
+- The questions are the author's own reading of the framework and do not cover every requirement in it. The reference is the [text the bank publishes](https://rulebook.sama.gov.sa/en/entiresection/4498).
+
+## Work on it
+
+It is plain HTML, CSS and JavaScript with no build step and no outside scripts.
+
+| File | What it holds |
+| --- | --- |
+| `docs/questions.js` | The scale, the domains, and the questions in both languages with their references |
+| `docs/app.js` | The assessment, the result and the mapping |
+| `docs/index.html`, `docs/style.css` | The page and its look |
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CHANGELOG.md](CHANGELOG.md).
+
+<!-- about -->
+## The author and the book
+
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+
+SAMA CSF Assessment is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When the Saudi Central Bank changes its framework the questions are revised first, and the book’s Saudi examples follow. It adds:
+
+- A scale from 0 to 5, with the minimum the bank requires marked on it (chapter 4, Laws, Regulations, and Standards)
+- Eight questions about suppliers and cloud services (chapter 8, Network and Cloud Security, Residency and Sovereignty)
+- Questions on the Saudi Central Bank’s requirements that readers answer for their own institution (chapter 17, Financial Services Security)
+- Four questions on the incident response plan and how it is tested (chapter 19, Security Operations, Threat Intelligence and Incident Response)
+
+The [About page](https://siteq8.github.io/sama-csf-assessment/about/en/) shows where each of these lands in the book.
+
+<br clear="both">
 
 <div dir="rtl">
 
-## نظرة عامة
+## عن الأداة والكتاب
 
-أداة تعليمية تفاعلية لتقييم مدى الامتثال لإطار الأمن السيبراني للبنك المركزي السعودي (SAMA CSF). تم تصميم هذه الأداة لأغراض التعلم والتطوير الشخصي في مجال الأمن السيبراني.
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-</div>
+58 سؤالا بالعربية والإنجليزية تقيس بها المؤسسة المالية نضج أمنها السيبراني وفق إطار البنك المركزي السعودي، وترى أين تقل عن الحد الأدنى.
 
-## Overview
+أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
 
-An interactive educational tool for assessing compliance with the Saudi Central Bank (SAMA) Cybersecurity Framework. Built as a pure client-side application, **no server required, all data stays in your browser**.
+تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-> Built for the **Saudi & GCC Cybersecurity Community** 🇸🇦🇰🇼🇦🇪🇧🇭🇶🇦🇴🇲
+إذا عدل البنك المركزي السعودي إطاره تراجع الأسئلة أولا، ثم تحدث أمثلة الكتاب عن السعودية.
 
----
+- أسئلة بالعربية عن متطلبات البنك المركزي السعودي يجيب عنها القارئ عن مؤسسته (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
+- مقياس من صفر إلى خمسة، وعلامة الحد الأدنى الذي يطلبه البنك (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
+- ثمانية أسئلة عن الموردين والخدمات السحابية (الفصل 10، أمن الحوسبة السحابية)
+- أربعة أسئلة عن خطة الاستجابة للحوادث واختبارها (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
 
-## Screenshots
+في [صفحة عن الأداة](https://siteq8.github.io/sama-csf-assessment/about/) موضع كل إضافة من فصول الكتاب.
 
-### Interactive Dashboard
-Real-time maturity radar, domain bar charts, gap identification, and framework mapping stats.
-
-<p align="center">
-  <img src="docs/screenshots/dashboard.svg" alt="Dashboard" width="750"/>
-</p>
-
-### Bilingual Assessment (Arabic RTL)
-Full Arabic/English assessment interface with 6-level maturity scoring per control.
-
-<p align="center">
-  <img src="docs/screenshots/assessment.svg" alt="Assessment" width="750"/>
-</p>
-
-### Framework Mappings
-Cross-reference SAMA CSF with ISO 27001, NIST CSF 2.0, CIS Controls, PCI-DSS, and NCA ECC.
-
-<p align="center">
-  <img src="docs/screenshots/mappings.svg" alt="Framework Mappings" width="750"/>
-</p>
-
----
-
-## SAMA CSF Framework Structure
-
-| Component | Count |
-|-----------|-------|
-| Core Domains | 4 |
-| Control Objectives | 29 |
-| Sub-Controls | 114 |
-| Maturity Levels | 6 (0-5) |
-
-### Domains
-
-| # | Domain (EN) | المجال (AR) |
-|---|-------------|-------------|
-| D1 | Cybersecurity Leadership & Governance | قيادة وحوكمة الأمن السيبراني |
-| D2 | Cybersecurity Risk Management & Compliance | إدارة المخاطر والامتثال السيبراني |
-| D3 | Cybersecurity Operations & Technology | عمليات وتقنية الأمن السيبراني |
-| D4 | Third-Party Cybersecurity | أمن الأطراف الخارجية |
-
-### Maturity Levels
-
-| Level | Name (EN) | الاسم (AR) | Color |
-|-------|-----------|------------|-------|
-| 0 | Non-Existent | غير موجود | 🔴 |
-| 1 | Ad-hoc | عشوائي | 🟠 |
-| 2 | Repeatable but Informal | قابل للتكرار لكن غير رسمي | 🟡 |
-| 3 | **Structured & Formalized** ⭐ | **منظم ورسمي** ⭐ | 🟢 |
-| 4 | Managed & Measurable | مُدار وقابل للقياس | 🔵 |
-| 5 | Adaptive | متكيف | 🟣 |
-
-> ⭐ **Level 3 is the minimum required** by SAMA for all regulated entities.
-
----
-
-## Features | المميزات
-
-| Feature | Description | الوصف |
-|---------|-------------|-------|
-| 🛡️ **Full SAMA CSF Assessment** | Evaluate across 4 domains, 29 objectives, 114 sub-controls | تقييم شامل عبر جميع المجالات |
-| 🌐 **Bilingual AR/EN** | Complete RTL Arabic + LTR English with live toggle | واجهة ثنائية اللغة مع دعم RTL |
-| 📊 **Interactive Dashboard** | Radar charts, bar graphs, maturity indicators | لوحة تحكم تفاعلية مع مخططات |
-| 🔗 **Framework Mappings** | ISO 27001, NIST CSF 2.0, CIS v8.1, PCI-DSS, NCA | ربط مع الأطر الدولية |
-| 🔍 **Gap Analysis** | Identify controls below Level 3 with recommendations | تحليل الفجوات مع توصيات |
-| 📄 **PDF Reports** | Executive summary + detailed action plans | تقارير PDF مع ملخص تنفيذي |
-| 💾 **Offline-First** | 100% browser-based, localStorage persistence | تعمل بدون اتصال |
-| 📱 **Responsive** | Desktop, tablet, and mobile optimized | تصميم متجاوب |
-| 🌙 **Dark Mode** | Light/dark theme toggle | وضع داكن |
-
----
-
-## Getting Started | البدء
-
-### GitHub Pages (Recommended)
-
-1. Fork this repository
-2. Go to **Settings → Pages**
-3. Select source: `main` branch and `/docs` folder
-4. Your site publishes at `https://[username].github.io/sama-csf-assessment/`
-
-### Local Development
-
-```bash
-# Clone
-git clone https://github.com/SiteQ8/sama-csf-assessment.git
-cd sama-csf-assessment
-
-# Open directly - no build required (pure HTML/CSS/JS)
-open docs/index.html
-# or
-python3 -m http.server 8080 -d docs
-```
-
-Open [http://localhost:8080](http://localhost:8080)
-
-> **Zero dependencies**, no npm, no build tools. Just open the HTML file.
-
----
-
-## Framework Mappings
-
-SAMA CSF maps to 5 international frameworks:
-
-| Framework | Version | Relevance | Mappings |
-|-----------|---------|-----------|----------|
-| **ISO 27001** | 2022 | Information Security Management | ~93 |
-| **NIST CSF** | 2.0 | Cybersecurity Risk Management | ~87 |
-| **CIS Controls** | v8.1 | Practical Security Safeguards | ~76 |
-| **PCI-DSS** | v4.0.1 | Payment Card Security | ~64 |
-| **NCA ECC** | Latest | Saudi Critical Infrastructure Controls | ~58 |
-
----
-
-## Tech Stack
-
-| Component | Technology |
-|-----------|-----------|
-| Frontend | Pure HTML5 / CSS3 / JavaScript ES6+ |
-| Charts | Chart.js |
-| PDF Export | jsPDF |
-| Storage | Browser localStorage |
-| Styling | Custom CSS (Grid + Flexbox) |
-| Icons | Lucide / Heroicons |
-| Fonts | Cairo (Arabic) + Inter (English) |
-| Hosting | GitHub Pages (static) |
-
----
-
-## Project Structure
-
-```
-sama-csf-assessment/
-├── docs/                        # GitHub Pages root
-│   ├── index.html               # Main application (370 lines)
-│   ├── app.js                   # Application logic + framework data
-│   ├── style.css                # Full styling with RTL support
-│   └── screenshots/             # Documentation screenshots
-├── SECURITY.md                  # Security policy
-├── CONTRIBUTING.md              # Contribution guidelines
-├── CODE_OF_CONDUCT.md           # Code of conduct
-├── CHANGELOG.md                 # Version history
-├── LICENSE                      # MIT License
-└── README.md                    # This file
-```
-
----
-
-## Roadmap
-
-- [ ] Additional assessment questions with deeper control granularity
-- [ ] Evidence attachment support per control
-- [ ] Remediation tracker with priorities and timelines
-- [ ] Historical assessment comparison (trend analysis)
-- [ ] Export to Excel with framework mapping sheets
-- [ ] Print-optimized report layout
-- [ ] Service Worker for full PWA offline support
-- [ ] Accessibility (WCAG 2.1 AA) improvements
-
----
-
-## Contributing
-
-Contributions from the GCC cybersecurity community are welcome!
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
-
-### Areas for Contribution
-
-- **Assessment Questions**: Add or improve control descriptions
-- **Translation**: Improve Arabic translations
-- **Mappings**: Refine framework cross-references
-- **UI/UX**: Interface improvements and accessibility
-- **Charts**: New visualization types
-- **Reports**: Enhanced PDF/Excel export
-- **Bug Fixes**: Issue resolution
-
----
-
-## Security
-
-See [SECURITY.md](SECURITY.md) for our security policy.
-
----
-
-## Disclaimer | إخلاء المسؤولية
-
-<div dir="rtl">
-
-- هذه الأداة غير رسمية وليست معتمدة من البنك المركزي السعودي (SAMA)
-- النتائج استرشادية فقط ولا تمثل امتثالا رسميا
-- للتقييم الرسمي، يرجى الرجوع إلى الوثائق الرسمية لـ SAMA
-- المعلومات المخزنة تبقى في متصفحك فقط ولا ترسل لأي خادم
+<br clear="both">
 
 </div>
-
-- This tool is **unofficial** and not endorsed by the Saudi Central Bank (SAMA)
-- Results are for **guidance only** and do not represent official compliance
-- For official assessment, refer to [SAMA's official documentation](https://www.sama.gov.sa)
-- All data is stored **locally in your browser** and never sent to any server
-
----
-
-## Resources | المصادر
-
-- [SAMA Cybersecurity Framework (PDF)](https://www.sama.gov.sa/en-US/Laws/Pages/CyberSecurityFramework.aspx)
-- [ISO/IEC 27001:2022](https://www.iso.org/standard/27001)
-- [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework)
-- [CIS Controls v8.1](https://www.cisecurity.org/controls)
-- [PCI-DSS v4.0.1](https://www.pcisecuritystandards.org)
-- [NCA - National Cybersecurity Authority](https://nca.gov.sa)
-
----
+<!-- /about -->
 
 ## License
 
-MIT License, see [LICENSE](LICENSE) for details.
-
----
-
-<p align="center">
-  <sub>صنع بـ ❤️ للمجتمع السيبراني في السعودية والخليج</sub><br>
-  <sub>Built for the Saudi & GCC Cybersecurity Community by <a href="https://github.com/SiteQ8">@SiteQ8</a>, Ali AlEnezi 🇰🇼</sub>
-</p>
+MIT. See [LICENSE](LICENSE).
