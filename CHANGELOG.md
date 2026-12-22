@@ -3,7 +3,10 @@
 ## December 2026
 
 - New design, from right to left in Arabic, with the maturity scale drawn as steps. A notice on the first visit, a tour and an About page.
-- The 58 questions were written again in both languages. Their numbers and references did not change.
+- The 58 questions were written again in both languages. Their numbers did not change.
+- Each question shows its subdomain in the framework, with the numbers of the text in the SAMA Rulebook. Several of the old numbers did not match it.
+- The four questions on indicators and reports (Q2.11 to Q2.14) moved from risk management to leadership and governance, where the framework has them. With the same answers, the averages of these two domains differ from an earlier result.
+- References name one edition of each standard: ISO/IEC 27001:2022, NIST CSF 2.0, CIS Controls v8.1, PCI DSS v4.0.1, SWIFT CSCF v2026 and ECC-2:2024. They used to mix several editions.
 - The last answer now counts. It used to be lost when the result opened.
 - A domain with all its answers at level 0 now counts in the overall figure. It used to be left out, which made the result look better than it was.
 - The report is printed by the browser, or saved as PDF from there. The old PDF file could not show Arabic.

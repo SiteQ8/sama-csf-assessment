@@ -6,7 +6,7 @@
   var doc = document;
   var root = doc.documentElement;
 
-  var QUESTIONS = D.questions.map(function (q) { return { id: q[0], domain: q[1], topic: D.topics[q[2]], text: [q[3], q[4]], refs: q[5] }; });
+  var QUESTIONS = D.questions.map(function (q) { return { id: q[0], domain: q[1], section: q[2], topic: D.topics[q[2]], text: [q[3], q[4]], refs: q[5] }; });
   var DOMAIN = {};
   D.domains.forEach(function (d) { DOMAIN[d.id] = d; });
 
@@ -27,6 +27,8 @@
     return QUESTIONS.filter(function (q) { return q.domain === mode; });
   }
   function howMany(n) { return [n > 10 ? n + ' سؤالا' : n + ' أسئلة', n + ' questions']; }
+  // the number of the subdomain in the framework, then its name
+  function place(q) { return '<bdi dir="ltr">' + q.section + '</bdi> ' + two(q.topic); }
   function answered() { return Object.keys(state.answers).length; }
 
   /* ---------- views ---------- */
@@ -90,7 +92,7 @@
     $('where').innerHTML = two(['السؤال ' + (state.at + 1) + ' من ' + list.length + '، ' + DOMAIN[q.domain].name[0], 'Question ' + (state.at + 1) + ' of ' + list.length + ', ' + DOMAIN[q.domain].name[1]]);
     $('fill').style.width = ((state.at + 1) / list.length * 100) + '%';
     $('question').innerHTML =
-      '<div class="body"><p class="topic">' + two(q.topic) + '</p><h1 id="q-text" tabindex="-1">' + two(q.text) + '</h1>' +
+      '<div class="body"><p class="topic">' + place(q) + '</p><h1 id="q-text" tabindex="-1">' + two(q.text) + '</h1>' +
       '<div class="levels" role="radiogroup" aria-labelledby="q-text">' + D.levels.map(function (l, i) {
         return '<label class="' + (i >= D.least ? 'pass' : 'short') + '"><input type="radio" name="level" value="' + i + '"' + (given.level === i ? ' checked' : '') + '><b>' + i + '</b><span><strong>' + two(l.name) + '</strong>' + two(l.says) + '</span></label>';
       }).join('') + '</div>' +
@@ -178,7 +180,7 @@
     $('table').innerHTML = '<table><thead><tr><th scope="col">' + two(['السؤال', 'Question']) + '</th><th scope="col">' + two(['المراجع', 'References']) + '</th></tr></thead>' + D.domains.map(function (d) {
       var mine = list.filter(function (q) { return q.domain === d.id; });
       return !mine.length ? '' : '<tbody><tr class="dom"><th scope="rowgroup" colspan="2">' + two(d.name) + '</th></tr>' + mine.map(function (q) {
-        return '<tr><td>' + two(q.text) + '</td><td class="refs">' + q.refs.filter(function (r) { return !st || r.indexOf(st.starts) === 0; }).map(function (r) { return '<bdi dir="ltr">' + safe(r) + '</bdi>'; }).join('') + '</td></tr>';
+        return '<tr><td>' + two(q.text) + '<small>' + place(q) + '</small></td><td class="refs">' + q.refs.filter(function (r) { return !st || r.indexOf(st.starts) === 0; }).map(function (r) { return '<bdi dir="ltr">' + safe(r) + '</bdi>'; }).join('') + '</td></tr>';
       }).join('') + '</tbody>';
     }).join('') + '</table>';
   }

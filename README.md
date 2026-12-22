@@ -31,10 +31,10 @@ Answers are kept in the browser's own storage, so you can close the page and go 
 
 | Domain | Questions | Topics |
 | --- | --- | --- |
-| Cybersecurity leadership and governance | 15 | Strategy, policy, governance structure, awareness |
-| Cybersecurity risk management and compliance | 15 | Risk assessment and treatment, compliance with standards, metrics and reporting |
+| Cybersecurity leadership and governance | 19 | Strategy, policy, governance, awareness, training, roles with their indicators and reports |
+| Cybersecurity risk management and compliance | 11 | Risk management from identification to review, compliance with regulation and standards |
 | Cybersecurity operations and technology | 20 | Access, assets, change, infrastructure, event and incident management |
-| Third party cybersecurity | 8 | Supplier assessment, contracts, monitoring, cloud |
+| Third party cybersecurity | 8 | Contracts and vendors, cloud |
 
 The quick assessment takes the first four questions of each domain, 16 in all.
 
@@ -51,12 +51,14 @@ A domain is the average of its answers, and the overall figure is the average of
 
 ## The mapping
 
-Every question points to references in other standards: 49 of them to ISO/IEC 27001, 30 to NIST CSF, 23 to the CIS Controls, and one each to PCI DSS, SWIFT CSP and the Essential Cybersecurity Controls of the Saudi National Cybersecurity Authority. They are a guide. Some of the numbers come from earlier editions of these standards, so check them against the edition you work with.
+Every question carries the number of its subdomain in the framework, and points to references in one named edition of each standard: all 58 to ISO/IEC 27001:2022, 54 to NIST CSF 2.0, 32 to the CIS Controls v8.1, 2 to PCI DSS v4.0.1, and one each to SWIFT CSCF v2026 and to ECC-2:2024, the Essential Cybersecurity Controls of the Saudi National Cybersecurity Authority. The matches are the author's own reading, for guidance.
+
+The framework has 32 subdomains and the questions touch 17 of them. There are none on project management, cyber security reviews and audits, human resources, physical security, architecture, application security, cryptography, bring your own device, secure disposal, payment systems, electronic banking, threat management, vulnerability management and outsourcing.
 
 ## Limits
 
 - It is for learning. It is not affiliated with or endorsed by the Saudi Central Bank, its result does not prove compliance, and it does not replace a professional audit.
-- The questions are the author's own reading of the framework and do not cover every requirement in it. The reference is the [text the bank publishes](https://rulebook.sama.gov.sa/en/entiresection/4498).
+- The questions are the author's own reading of the framework and do not cover every requirement in it. Some figures in them are the tool's own: a review of access every quarter, one year of logs, a yearly test of the incident plan and notice from suppliers within 24 hours. There the framework says periodically, or gives no figure. The reference is the [text the bank publishes](https://rulebook.sama.gov.sa/node/3837), issued in May 2017.
 
 ## Work on it
 
@@ -77,7 +79,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CHANGELO
 
 SAMA CSF Assessment is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When the Saudi Central Bank changes its framework the questions are revised first, and the book’s Saudi examples follow. It adds:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). The questions follow the Saudi Central Bank’s framework whenever the bank revises it, and the book’s examples from the Saudi financial sector follow the questions. It adds:
 
 - A scale from 0 to 5, with the minimum the bank requires marked on it (chapter 4, Laws, Regulations, and Standards)
 - Eight questions about suppliers and cloud services (chapter 8, Network and Cloud Security, Residency and Sovereignty)
@@ -94,15 +96,15 @@ The [About page](https://siteq8.github.io/sama-csf-assessment/about/en/) shows w
 
 <a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-58 سؤالا بالعربية والإنجليزية تقيس بها المؤسسة المالية نضج أمنها السيبراني وفق إطار البنك المركزي السعودي، وترى أين تقل عن الحد الأدنى.
+ثمانية وخمسون سؤالا بالعربية والإنجليزية تقيس بها المؤسسة المالية نضج أمنها السيبراني وفق إطار البنك المركزي السعودي، فترى أين تقل عن الحد الأدنى.
 
 أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-إذا عدل البنك المركزي السعودي إطاره تراجع الأسئلة أولا، ثم تحدث أمثلة الكتاب عن السعودية.
+تتبع الأسئلة إطار البنك المركزي السعودي كلما عدله البنك، وتتبعها أمثلة الكتاب عن القطاع المالي في السعودية.
 
-- أسئلة بالعربية عن متطلبات البنك المركزي السعودي يجيب عنها القارئ عن مؤسسته (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
+- أسئلة بالعربية عن متطلبات البنك المركزي السعودي يطبقها القارئ على مؤسسته (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
 - مقياس من صفر إلى خمسة، وعلامة الحد الأدنى الذي يطلبه البنك (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
 - ثمانية أسئلة عن الموردين والخدمات السحابية (الفصل 10، أمن الحوسبة السحابية)
 - أربعة أسئلة عن خطة الاستجابة للحوادث واختبارها (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)

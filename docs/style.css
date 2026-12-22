@@ -192,7 +192,7 @@ aside li { padding-block: 9px; border-top: 1px solid var(--line); color: var(--s
 
 /* the mapping */
 .pick { display: flex; flex-wrap: wrap; gap: 8px; }
-.pick button { min-height: 44px; padding: 6px 16px; border: 1px solid var(--edge); border-radius: 6px; background: var(--sheet); font-size: .9375rem; }
+.pick button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 13px; border: 1px solid var(--edge); border-radius: 6px; background: var(--sheet); font-size: .9375rem; }
 .pick button:hover { border-color: var(--accent); }
 .pick i { color: var(--soft); font-variant-numeric: tabular-nums; }
 .pick [aria-pressed='true'] { border-color: var(--fill); background: var(--fill); color: var(--on-fill); font-weight: 600; }
@@ -202,6 +202,7 @@ th, td { padding: 13px 0; border-bottom: 1px solid var(--line); text-align: star
 thead th { border-bottom-color: var(--edge); color: var(--soft); font-weight: 400; font-size: .875rem; }
 .dom th { padding-top: 32px; border-bottom-color: var(--edge); font-weight: 600; font-size: 1.0625rem; }
 td:first-child { padding-inline-end: 40px; }
+td small { display: block; margin-top: 2px; color: var(--soft); font-size: .875rem; }
 td.refs { width: 21rem; color: var(--soft); font-size: .9375rem; }
 td.refs bdi { display: block; width: fit-content; }
 
