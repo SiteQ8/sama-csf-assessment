@@ -2,7 +2,8 @@
 
 ## December 2026
 
-- New design, from right to left in Arabic, with the maturity scale drawn as steps. A notice on the first visit, a tour and an About page.
+- New design, from right to left in Arabic, with the maturity scale drawn as steps and a red line at level 3. A notice on the first visit and a tour.
+- A page on how it works, which follows one question up the six levels, and a film of the tool in use.
 - The 58 questions were written again in both languages. Their numbers did not change.
 - Each question shows its subdomain in the framework, with the numbers of the text in the SAMA Rulebook. Several of the old numbers did not match it.
 - The four questions on indicators and reports (Q2.11 to Q2.14) moved from risk management to leadership and governance, where the framework has them. With the same answers, the averages of these two domains differ from an earlier result.

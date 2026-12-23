@@ -1,21 +1,14 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
-    <img src="docs/about/logo.svg" height="84" alt="SAMA CSF Assessment">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="docs/about/mark.svg" width="36" height="36" alt="" align="center"> SAMA CSF Assessment
 
-# SAMA CSF Assessment
+<!-- film -->
+![Ten seconds of the assessment: an invented bank answers the last question it had left, then sees its result and what is below the minimum](docs/about/flow-en.gif)
+
+Measure your maturity against the Saudi Central Bank’s framework and see where you fall short.
+
+**[Open it](https://siteq8.github.io/sama-csf-assessment/)** | [How it works](https://siteq8.github.io/sama-csf-assessment/about/en/) | [بالعربية](#بالعربية)
+<!-- /film -->
 
 58 questions, in Arabic and English, for measuring the cybersecurity maturity of a financial institution against the Cyber Security Framework of the Saudi Central Bank (SAMA). Each answer is a level from 0 to 5. The result shows the average of each domain, every answer at a glance, and what falls below level 3, the minimum the framework requires.
-
-أداة بالعربية والإنجليزية فيها 58 سؤالا عن إطار الأمن السيبراني الصادر عن البنك المركزي السعودي، ولكل إجابة مستوى من صفر إلى خمسة، ثم تبين النتيجة متوسط كل مجال وما يقل عن المستوى الثالث وهو الحد الأدنى المطلوب.
-
-Open it at **https://siteq8.github.io/sama-csf-assessment/**
-
-![The result of a sample assessment in Arabic](docs/about/shot-ar.webp)
 
 ## Use it
 
@@ -72,44 +65,42 @@ It is plain HTML, CSS and JavaScript with no build step and no outside scripts.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CHANGELOG.md](CHANGELOG.md).
 
+## بالعربية
+
+<div dir="rtl">
+
+<!-- film-ar -->
+![عشر ثوان من التقييم، مصرف مختلق يجيب عن آخر سؤال بقي عليه ثم تظهر نتيجته وما هو دون الحد الأدنى](docs/about/flow.gif)
+
+قس نضج مؤسستك على إطار البنك المركزي السعودي واعرف أين تقل عن الحد الأدنى.
+
+**[افتحها](https://siteq8.github.io/sama-csf-assessment/)** | [شرحها](https://siteq8.github.io/sama-csf-assessment/about/)
+<!-- /film-ar -->
+
+في الأداة 58 سؤالا بالعربية والإنجليزية عن إطار الأمن السيبراني الصادر عن البنك المركزي السعودي، ولكل إجابة مستوى من صفر إلى خمسة، ثم تبين النتيجة متوسط كل مجال وما يقل عن المستوى الثالث وهو الحد الأدنى المطلوب، وتبقى إجاباتك في متصفحك ولا ترسل إلى أي خادم.
+
+</div>
+
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-SAMA CSF Assessment is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+In my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/), readers answer these questions for their own institution in the chapter on financial services, and the chapter on laws and standards explains the scale from 0 to 5. The supplier questions return in the chapter on cloud security, and the incident questions in the one on security operations.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). The questions follow the Saudi Central Bank’s framework whenever the bank revises it, and the book’s examples from the Saudi financial sector follow the questions. It adds:
-
-- A scale from 0 to 5, with the minimum the bank requires marked on it (chapter 4, Laws, Regulations, and Standards)
-- Eight questions about suppliers and cloud services (chapter 8, Network and Cloud Security, Residency and Sovereignty)
-- Questions on the Saudi Central Bank’s requirements that readers answer for their own institution (chapter 17, Financial Services Security)
-- Four questions on the incident response plan and how it is tested (chapter 19, Security Operations, Threat Intelligence and Incident Response)
-
-The [About page](https://siteq8.github.io/sama-csf-assessment/about/en/) shows where each of these lands in the book.
+SAMA CSF Assessment is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## في كتابي
 
-<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-ثمانية وخمسون سؤالا بالعربية والإنجليزية تقيس بها المؤسسة المالية نضج أمنها السيبراني وفق إطار البنك المركزي السعودي، فترى أين تقل عن الحد الأدنى.
+في فصل الحوكمة من كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/) يجيب القارئ عن هذه الأسئلة في مؤسسته ويقيسها بالمقياس نفسه من صفر إلى خمسة، ثم تعود أسئلة الموردين في فصل السحابة وأسئلة الحوادث في فصل الاستجابة.
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
-
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
-
-تتبع الأسئلة إطار البنك المركزي السعودي كلما عدله البنك، وتتبعها أمثلة الكتاب عن القطاع المالي في السعودية.
-
-- أسئلة بالعربية عن متطلبات البنك المركزي السعودي يطبقها القارئ على مؤسسته (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
-- مقياس من صفر إلى خمسة، وعلامة الحد الأدنى الذي يطلبه البنك (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
-- ثمانية أسئلة عن الموردين والخدمات السحابية (الفصل 10، أمن الحوسبة السحابية)
-- أربعة أسئلة عن خطة الاستجابة للحوادث واختبارها (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
-
-في [صفحة عن الأداة](https://siteq8.github.io/sama-csf-assessment/about/) موضع كل إضافة من فصول الكتاب.
+&rlm;SAMA CSF Assessment من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 
