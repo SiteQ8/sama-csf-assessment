@@ -21,7 +21,7 @@ window.SAMA = {
     { id: 'nist', starts: 'NIST', name: 'NIST CSF 2.0' },
     { id: 'cis', starts: 'CIS', name: 'CIS Controls v8.1' },
     { id: 'pci', starts: 'PCI', name: 'PCI DSS v4.0.1' },
-    { id: 'swift', starts: 'SWIFT', name: 'SWIFT CSCF v2026' },
+    { id: 'swift', starts: 'SWIFT', name: 'SWIFT CSCF v2027' },
     { id: 'nca', starts: 'NCA', name: 'NCA ECC-2:2024' }
   ],
   // the subdomains of the framework the questions touch, by their number in it. Risk management has four steps of its own
@@ -77,7 +77,7 @@ window.SAMA = {
     ['Q2.6', 'D2', '3.2.1.4', 'هل يتابع تنفيذ خطط المعالجة، ويقاس التقدم فيها وتحدث دوريا؟', 'Is the work on the treatment plans followed, measured and updated periodically?', ['ISO 27001:2022, clause 8.3', 'NIST CSF 2.0, ID.RA-06']],
     ['Q2.7', 'D2', '3.2.1.3', 'هل لقبول المخاطر المتبقية إجراء موثق توافق عليه الإدارة العليا؟', 'Is there a documented process by which senior management accepts residual risk?', ['ISO 27001:2022, clause 6.1.3', 'NIST CSF 2.0, ID.RA-06']],
     ['Q2.8', 'D2', '3.2.3', 'إن كانت المؤسسة تتعامل مع بيانات بطاقات الدفع، فهل تقيم التزامها بمعيار PCI DSS كل سنة؟', 'If the organisation handles cardholder data, is its PCI DSS compliance assessed every year?', ['PCI DSS v4.0.1', 'ISO 27001:2022, A.5.31']],
-    ['Q2.9', 'D2', '3.2.3', 'إن كانت المؤسسة تستخدم SWIFT، فهل تلتزم بمتطلبات برنامج أمن العملاء (SWIFT CSP)؟', 'If the organisation uses SWIFT, does it meet the requirements of the Customer Security Programme?', ['SWIFT CSCF v2026', 'ISO 27001:2022, A.5.31']],
+    ['Q2.9', 'D2', '3.2.3', 'إن كانت المؤسسة تستخدم SWIFT، فهل تلتزم بمتطلبات برنامج أمن العملاء (SWIFT CSP)؟', 'If the organisation uses SWIFT, does it meet the requirements of the Customer Security Programme?', ['SWIFT CSCF v2027', 'ISO 27001:2022, A.5.31']],
     ['Q2.10', 'D2', '3.2.2', 'هل تطبق ضوابط الهيئة الوطنية للأمن السيبراني على العمليات والبنية التحتية الحساسة؟', 'Are the controls of the National Cybersecurity Authority applied to critical operations and infrastructure?', ['NCA ECC-2:2024', 'ISO 27001:2022, A.5.31', 'NIST CSF 2.0, GV.OC-03']],
     ['Q2.15', 'D2', '3.2.1', 'هل تقيم مخاطر الجهات الخارجية والحوسبة السحابية والموارد الموزعة؟', 'Are the risks of third parties, cloud services and distributed resources assessed?', ['ISO 27001:2022, A.5.19, A.5.23', 'NIST CSF 2.0, GV.SC-07', 'CIS Controls v8.1, 15']],
     ['Q3.1', 'D3', '3.3.5', 'هل المصادقة متعددة العوامل (MFA) مطبقة على كل وصول عن بعد وعلى الحسابات ذات الصلاحيات الحساسة؟', 'Is multi factor authentication (MFA) applied to all remote access and all privileged accounts?', ['ISO 27001:2022, A.8.5', 'NIST CSF 2.0, PR.AA-03', 'CIS Controls v8.1, 6']],

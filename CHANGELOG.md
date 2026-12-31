@@ -2,6 +2,7 @@
 
 ## December 2026
 
+- The SWIFT reference is now CSCF v2027, the version to attest against from July to December 2027.
 - New design, from right to left in Arabic, with the maturity scale drawn as steps and a red line at level 3. A notice on the first visit and a tour.
 - A page on how it works, which follows one question up the six levels, and a film of the tool in use.
 - The 58 questions were written again in both languages. Their numbers did not change.
